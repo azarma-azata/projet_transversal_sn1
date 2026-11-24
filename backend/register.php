@@ -49,6 +49,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'email' => $email,
                 'password' => password_hash($password, PASSWORD_DEFAULT),
             ]);
+            session_regenerate_id(true);         
+            $_SESSION['user_id']  = (int) $dbh->lastInsertId();
             $_SESSION['username'] = $username;
             header('Location: index.php');
         } 
