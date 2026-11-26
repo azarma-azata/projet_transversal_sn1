@@ -1,0 +1,147 @@
+.profile {
+  width: min(100% - 2rem, 760px);
+  margin: 2rem auto;
+  color: #fff;
+}
+
+.profile h1 {
+  margin: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.profile h2 {
+  margin: 2rem 0 1rem;
+  font-size: 1.2rem;
+}
+
+.profile a {
+  color: #cfe3ff;
+}
+
+.profile-since {
+  margin: 0.25rem 0 1.5rem;
+  text-align: center;
+  opacity: 0.7;
+}
+
+.profile-error {
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid #c0392b;
+  border-radius: 0.25rem;
+  background: rgba(192, 57, 43, 0.25);
+}
+
+.profile-note {
+  opacity: 0.8;
+}
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.profile-stats div,
+.profile-panel {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(24px) saturate(1.4);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.profile-stats div {
+  padding: 1rem 1.2rem;
+}
+
+.profile-stats dt {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.profile-stats dd {
+  margin: 0.3rem 0 0;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.profile-panel {
+  overflow-x: auto;
+  padding: 0.5rem 1.5rem;
+}
+
+.profile table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.profile th,
+.profile td {
+  padding: 0.7rem 0.5rem;
+  text-align: right;
+}
+
+.profile th:nth-child(-n+3),
+.profile td:nth-child(-n+3) {
+  text-align: left;
+}
+
+.profile th {
+  font-size: 0.8rem;
+  font-weight: normal;
+  opacity: 0.7;
+}
+
+.profile tbody tr + tr {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.difficulty--easy { --tone: #6fe39a; }
+.difficulty--medium { --tone: #ffd166; }
+.difficulty--hard { --tone: #ff7a7a; }
+
+.profile td:nth-child(2) {
+  overflow-wrap: anywhere;
+}
+
+.profile td:nth-child(3) { color: var(--tone); }
+
+.result--won { color: #6fe39a; }
+.result--lost { color: #ff7a7a; }
+
+@media (max-width: 480px) {
+  .profile-panel {
+    padding: 0.25rem 0.5rem;
+  }
+
+  .profile th,
+  .profile td {
+    padding: 0.6rem 0.3rem;
+    font-size: 0.85rem;
+  }
+
+  .profile th:nth-child(3),
+  .profile td:nth-child(3),
+  .profile th:nth-child(5),
+  .profile td:nth-child(5) {
+    display: none;
+  }
+
+  .profile td:nth-child(2) {
+    color: var(--tone);
+  }
+}
+
+@media (max-width: 360px) {
+  .profile-panel {
+    padding: 0.25rem 0.25rem;
+  }
+
+  .profile th,
+  .profile td {
+    padding: 0.6rem 0.2rem;
+    font-size: 0.8rem;
+  }
+}
