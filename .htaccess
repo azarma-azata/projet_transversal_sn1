@@ -1,2 +1,2 @@
-ErrorDocument 404 /EPSI_PENDU/404.php
-ErrorDocument 403 /EPSI_PENDU/403.php
+ErrorDocument 404 /projet_transversal_sn1/404.php
+ErrorDocument 403 /projet_transversal_sn1/403.php
