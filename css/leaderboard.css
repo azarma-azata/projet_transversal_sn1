@@ -1,0 +1,89 @@
+.leaderboard {
+  width: min(100% - 2rem, 760px);
+  margin: 2rem auto;
+  color: #fff;
+}
+
+.leaderboard h1 {
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+
+.leaderboard a {
+  color: #cfe3ff;
+}
+
+.leaderboard-error {
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid #c0392b;
+  border-radius: 0.25rem;
+  background: rgba(192, 57, 43, 0.25);
+}
+
+.leaderboard-note {
+  text-align: center;
+  opacity: 0.8;
+}
+
+.leaderboard-panel {
+  overflow-x: auto;
+  padding: 1rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(24px) saturate(1.4);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.leaderboard table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.leaderboard th,
+.leaderboard td {
+  padding: 0.7rem 0.5rem;
+  text-align: right;
+}
+
+.leaderboard th:nth-child(2),
+.leaderboard td:nth-child(2) {
+  width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.leaderboard th {
+  font-size: 0.8rem;
+  font-weight: normal;
+  opacity: 0.7;
+}
+
+.leaderboard tbody tr + tr {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.leaderboard-gap td {
+  text-align: center;
+  opacity: 0.5;
+}
+
+.leaderboard-you {
+  background: rgba(36, 0, 136, 0.5);
+  font-weight: bold;
+}
+
+.place--1 td:first-child { color: #ffd166; }
+.place--2 td:first-child { color: #cfe3ff; }
+.place--3 td:first-child { color: #e0a070; }
+
+@media (max-width: 480px) {
+  .leaderboard-panel {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .leaderboard th,
+  .leaderboard td {
+    padding: 0.6rem 0.35rem;
+  }
+}
