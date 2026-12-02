@@ -37,7 +37,7 @@
                             <?php endif; ?>
                             <tr class="place--<?= $row['place'] ?><?= $row['is_you'] ? ' leaderboard-you' : '' ?>">
                                 <td><?= $row['place'] ?></td>
-                                <td><?= htmlspecialchars($row['username'], ENT_QUOTES, 'UTF-8') ?></td>
+                                <td><a href="profile.php?username=<?= urlencode($row['username']) ?>"><?= htmlspecialchars($row['username'], ENT_QUOTES, 'UTF-8') ?></a></td>
                                 <td><?= $row['points'] ?></td>
                                 <td><?= $row['games'] ?></td>
                                 <td><?= $row['win_rate'] ?>%</td>

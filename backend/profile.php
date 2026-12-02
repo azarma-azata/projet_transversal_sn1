@@ -1,12 +1,23 @@
 <?php
 require_once 'config.php';
 
-if (!isset($_SESSION['user_id'])) {
+// ?username= shows that player's profile to anyone; without it the page is the logged-in player's own.
+$username = is_string($_GET['username'] ?? null) ? trim($_GET['username']) : '';
+
+if ($username === '' && !isset($_SESSION['user_id'])) {
     header('Location: login.php');
     exit;
 }
 
 const PROFILE_RECENT_GAMES = 10;
+
+function profile_find_user(PDO $dbh, string $username): ?int
+{
+    $sth = $dbh->prepare('SELECT `id` FROM `users` WHERE `username` = :username');
+    $sth->execute(['username' => $username]);
+    $id = $sth->fetchColumn();
+    return $id === false ? null : (int) $id;
+}
 
 function profile_stats(PDO $dbh, int $user_id): ?array
 {
@@ -85,13 +96,18 @@ $profile_error = '';
 $stats = null;
 $recent = [];
 try {
-    $stats = profile_stats($dbh, (int) $_SESSION['user_id']);
-    if ($stats === null) {
+    $user_id = $username === '' ? (int) $_SESSION['user_id'] : profile_find_user($dbh, $username);
+    $stats = $user_id === null ? null : profile_stats($dbh, $user_id);
+    if ($stats !== null) {
+        $recent = profile_recent_games($dbh, $user_id);
+    } elseif ($username === '') {
         unset($_SESSION['user_id'], $_SESSION['username']);
         header('Location: login.php');
         exit;
+    } else {
+        http_response_code(404);
+        $profile_error = 'Player not found.';
     }
-    $recent = profile_recent_games($dbh, (int) $_SESSION['user_id']);
 } catch (PDOException $e) {
     $profile_error = 'Something went wrong with the database.';
 }
