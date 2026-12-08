@@ -148,6 +148,6 @@ Les mots sont en minuscules, uniquement de `a` à `z` (sans accent, trait d'unio
 
 ## Équipe et Git
 
-Projet réalisé par Antony BEHRENDT, ,
+Projet réalisé par Antony BEHRENDT, Claude-Alex COROUGE et RAKOTOSON Harivony. 
 
 Le projet est versionné sur Git. Les messages de commit suivent la forme `type: description`, par exemple `feat: added a leaderboard system` ou `fix: bug where newly registered account couldn't save matchs`.
